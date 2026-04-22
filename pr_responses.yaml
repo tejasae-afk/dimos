@@ -213,3 +213,30 @@
   problem: "CI failure: test_high_volume_messages[lcm_context-topic1-values1] — 'Expected 5000 messages, got 2689'. Slow CI runners can't drain the message queue within the 2s timeout."
   solution: "Reduced message count from 5000 to 1000, increased timeout from 2s to 10s, increased stable_duration from 0.1s to 0.5s, and reduced poll interval from 0.1s to 0.05s for better responsiveness."
   commit: d4ba8538e
+
+- pr: 1784
+  comment_id: 3114946798
+  author: leshy
+  file: dimos/visualization/constants.py
+  line: 23
+  problem: "don't bind to 9090, this is an extremely common port (our china VPN already uses for example, TOR is on 9090)"
+  solution: "Changed RERUN_WEB_PORT from 9090 to 9870 to avoid conflicts with common services. Port 9870 is near the existing RERUN_GRPC_PORT (9876) for easy identification."
+  commit: 56f39160a
+
+- pr: 1784
+  comment_id: 3114953830
+  author: leshy
+  file: dimos/visualization/constants.py
+  line: 20
+  problem: "shouldn't rerun defaults belong to visualization/rerun in a standard config dict?"
+  solution: "Valid architectural point — rerun-specific constants should live closer to the rerun module. However, moving them requires updating imports across docker_module.py, websocket_server.py, bridge.py, and vis_module.py. Deferring to a separate refactor PR to avoid scope creep on this rconnect PR."
+  commit: null
+
+- pr: 1784
+  comment_id: 4285873127
+  author: leshy
+  file: null
+  line: null
+  problem: "Screenshot showing port conflict issue and noting RERUN_WEB_PORT = 9090 needs to change to a different port"
+  solution: "Changed RERUN_WEB_PORT from 9090 to 9870 to resolve the port conflict."
+  commit: 56f39160a
