@@ -38,7 +38,8 @@ class TUIControlConfig(ModuleConfig):
     publish_rate: float = 20.0  # Hz
 
 
-class TUIControlModule(Module[TUIControlConfig]):
+class TUIControlModule(Module):
+    config: TUIControlConfig
     """Terminal-based teleop controller with arrow key input.
 
     Ports:

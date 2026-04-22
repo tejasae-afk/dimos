@@ -75,7 +75,8 @@ class VehicleConfig(ModuleConfig):
     sim_rate: float = 50.0
 
 
-class Vehicle(Module[VehicleConfig]):
+class Vehicle(Module):
+    config: VehicleConfig
     """Kinematic sim vehicle with public position for test inspection."""
 
     default_config = VehicleConfig
@@ -174,7 +175,7 @@ class Vehicle(Module[VehicleConfig]):
 
 def test_multi_waypoint_loop():
     """Send 4 waypoints in a square, verify robot moves toward each."""
-    from dimos.core.blueprints import autoconnect
+    from dimos.core.coordination.blueprints import autoconnect
     from dimos.navigation.smart_nav.modules.local_planner.local_planner import LocalPlanner
     from dimos.navigation.smart_nav.modules.path_follower.path_follower import PathFollower
     from dimos.navigation.smart_nav.modules.sensor_scan_generation.sensor_scan_generation import (

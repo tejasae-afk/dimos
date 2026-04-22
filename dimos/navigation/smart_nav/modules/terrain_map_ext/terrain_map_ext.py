@@ -45,7 +45,8 @@ class TerrainMapExtConfig(ModuleConfig):
     max_range: float = 40.0  # max distance from robot to keep
 
 
-class TerrainMapExt(Module[TerrainMapExtConfig]):
+class TerrainMapExt(Module):
+    config: TerrainMapExtConfig
     """Extended terrain map with time-decayed voxel accumulation.
 
     Subscribes to terrain_map (local) and accumulates into a persistent

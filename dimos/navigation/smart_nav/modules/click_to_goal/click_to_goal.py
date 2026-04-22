@@ -38,7 +38,8 @@ from dimos.msgs.nav_msgs.Odometry import Odometry
 from dimos.msgs.nav_msgs.Path import Path
 
 
-class ClickToGoal(Module[ModuleConfig]):
+class ClickToGoal(Module):
+    config: ModuleConfig
     """Relay clicked_point → way_point + goal for click-to-navigate.
 
     Ports:

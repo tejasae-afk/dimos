@@ -357,7 +357,8 @@ class _SimplePGO:
 # ─── PGO Module ──────────────────────────────────────────────────────────────
 
 
-class PGO(Module[PGOConfig]):
+class PGO(Module):
+    config: PGOConfig
     """Pose graph optimization with loop closure detection.
 
     Pure-Python implementation using GTSAM iSAM2 and scipy KDTree.

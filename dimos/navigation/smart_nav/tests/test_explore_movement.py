@@ -135,7 +135,8 @@ class MockVehicleConfig(ModuleConfig):
     sim_rate: float = 50.0
 
 
-class MockVehicle(Module[MockVehicleConfig]):
+class MockVehicle(Module):
+    config: MockVehicleConfig
     """Publishes sensor data and integrates cmd_vel for position tracking."""
 
     default_config = MockVehicleConfig
@@ -263,7 +264,7 @@ class Collector:
 
 def test_explore_produces_movement():
     """End-to-end: TARE planner drives robot movement via full pipeline."""
-    from dimos.core.blueprints import autoconnect
+    from dimos.core.coordination.blueprints import autoconnect
     from dimos.msgs.geometry_msgs.PointStamped import PointStamped
     from dimos.msgs.nav_msgs.Path import Path as NavPath
     from dimos.navigation.smart_nav.modules.local_planner.local_planner import LocalPlanner

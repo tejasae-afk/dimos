@@ -48,7 +48,8 @@ class GlobalMapConfig(ModuleConfig):
     height_max: float = 4.0  # clip ceiling
 
 
-class GlobalMap(Module[GlobalMapConfig]):
+class GlobalMap(Module):
+    config: GlobalMapConfig
     """Accumulated global point cloud from registered_scan.
 
     Voxelizes incoming scans and maintains a persistent map with

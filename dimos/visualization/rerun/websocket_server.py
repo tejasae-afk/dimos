@@ -57,7 +57,8 @@ class Config(ModuleConfig):
     start_timeout: float = 10.0  # seconds to wait for the server to bind
 
 
-class RerunWebSocketServer(Module[Config]):
+class RerunWebSocketServer(Module):
+    config: Config
     """Receives dimos-viewer WebSocket events and publishes them as DimOS streams.
 
     The viewer connects to this module (not the other way around) when running
