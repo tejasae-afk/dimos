@@ -138,7 +138,7 @@ class ModuleThread:
         self.status: ThreadSafeVal[Literal["not_started", "running", "stopping", "stopped"]] = (
             ThreadSafeVal("not_started")
         )
-        module._disposables.add(Disposable(self.stop))
+        module.register_disposable(Disposable(self.stop))
 
     def start(self) -> None:
         self.status.set("running")
@@ -206,7 +206,7 @@ class AsyncModuleThread:
         self._loop: asyncio.AbstractEventLoop | None = None
         self._module_name = type(module).__name__
 
-        module._disposables.add(Disposable(self.stop))
+        module.register_disposable(Disposable(self.stop))
 
     def start(self) -> None:
         """Create (or reuse) the event loop and start the driver thread.
@@ -317,7 +317,7 @@ class ModuleProcess:
         self.last_stdout: collections.deque[str] = collections.deque(maxlen=log_tail_lines)
         self.last_stderr: collections.deque[str] = collections.deque(maxlen=log_tail_lines)
 
-        module._disposables.add(Disposable(self.stop))
+        module.register_disposable(Disposable(self.stop))
 
     @property
     def pid(self) -> int | None:

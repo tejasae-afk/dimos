@@ -43,10 +43,16 @@ from dimos.utils.thread_utils import (
 
 
 class FakeModule:
-    """Minimal stand-in for ModuleBase — just needs _disposables."""
+    """Minimal stand-in for ModuleBase — just needs _disposables and register_disposable."""
 
     def __init__(self) -> None:
         self._disposables = CompositeDisposable()
+
+    def register_disposable(self, disposable: Any) -> Any:
+        if self._disposables is None:
+            self._disposables = CompositeDisposable()
+        self._disposables.add(disposable)
+        return disposable
 
     def dispose(self) -> None:
         self._disposables.dispose()
