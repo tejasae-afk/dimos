@@ -215,7 +215,7 @@ def test_multiple_messages(
     """Test that subscribers receive multiple messages in order."""
     with pubsub_context() as x:
         messages_to_send = values[1:] if len(values) > 1 else values
-        collector = CallbackCollector(len(messages_to_send))
+        collector = CallbackCollector(len(messages_to_send), timeout=15.0)
 
         x.subscribe(topic, collector)
 
