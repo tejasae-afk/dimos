@@ -359,6 +359,20 @@ class UnityBridgeModule(Module):
         self._send_queue: Queue[tuple[str, bytes]] = Queue()
         self._binary_path = self._resolve_binary()
 
+    def __getstate__(self):  # type: ignore[no-untyped-def]
+        state = super().__getstate__()
+        for key in ("_cmd_lock", "_state_lock", "_running", "_unity_ready", "_send_queue"):
+            state.pop(key, None)
+        return state
+
+    def __setstate__(self, state) -> None:  # type: ignore[no-untyped-def]
+        super().__setstate__(state)
+        self._cmd_lock = threading.Lock()
+        self._state_lock = threading.Lock()
+        self._running = threading.Event()
+        self._unity_ready = threading.Event()
+        self._send_queue = Queue()
+
     @rpc
     def start(self) -> None:
         super().start()

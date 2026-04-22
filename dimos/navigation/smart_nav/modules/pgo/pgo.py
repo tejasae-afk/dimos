@@ -69,7 +69,7 @@ class PGOConfig(ModuleConfig):
     max_icp_correspondence_dist: float = 10.0
 
 
-# ─── Keyframe storage ────────────────────────────────────────────────────────
+# Keyframe storage
 
 
 @dataclass
@@ -82,7 +82,7 @@ class _KeyPose:
     body_cloud: np.ndarray  # Nx3 points in body frame
 
 
-# ─── Simple ICP (point-to-point, no PCL dependency) ─────────────────────────
+# Simple ICP (point-to-point, no PCL dependency)
 
 
 def _icp(
@@ -145,7 +145,7 @@ def _voxel_downsample(pts: np.ndarray, voxel_size: float) -> np.ndarray:
     return pts[idx]
 
 
-# ─── SimplePGO core algorithm ────────────────────────────────────────────────
+# SimplePGO core algorithm
 
 
 class _SimplePGO:
@@ -354,7 +354,7 @@ class _SimplePGO:
         return len(self._key_poses)
 
 
-# ─── PGO Module ──────────────────────────────────────────────────────────────
+# PGO Module
 
 
 class PGO(Module):

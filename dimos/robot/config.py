@@ -56,13 +56,16 @@ class RobotConfig(BaseModel):
     # Required fields
     name: str
     model_path: Path
-    end_effector_link: str
+    end_effector_link: str = ""
 
     # Hardware connection
     adapter_type: str = "mock"
     address: str | None = None
     adapter_kwargs: dict[str, Any] = Field(default_factory=dict)
     auto_enable: bool = True
+
+    # Robot dimensions
+    height_clearance: float = 1.0
 
     # Optional overrides (derived from model if not set)
     joint_names: list[str] | None = None

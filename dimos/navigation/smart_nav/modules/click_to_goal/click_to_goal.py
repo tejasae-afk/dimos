@@ -137,6 +137,9 @@ class ClickToGoal(Module):
         ]
         self.goal_path.publish(Path(ts=now, frame_id="map", poses=poses))
 
+    def stop(self) -> None:
+        super().stop()
+
     def _on_stop_movement(self, msg: Bool) -> None:
         """Cancel navigation by setting the goal to the robot's current position."""
         if not msg.data:

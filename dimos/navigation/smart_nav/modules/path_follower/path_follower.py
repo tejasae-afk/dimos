@@ -52,7 +52,7 @@ class PathFollowerConfig(NativeModuleConfig):
         "slow_down_distance_threshold": "slowDwnDisThre",
     }
 
-    # --- Pure pursuit parameters ---
+    # Pure pursuit parameters
 
     # Look-ahead distance for the pure pursuit controller (m).
     look_ahead_distance: float = 0.5
@@ -61,24 +61,24 @@ class PathFollowerConfig(NativeModuleConfig):
     # Maximum yaw rate for turning (rad/s).
     max_yaw_rate: float = 1.5
 
-    # --- Goal ---
+    # Goal
 
     # Distance from goal at which the follower considers it reached (m).
     goal_tolerance: float = 0.3
 
-    # --- Vehicle ---
+    # Vehicle
 
     # Vehicle kinematics model: "omniDir" for mecanum, "standard" for ackermann.
     vehicle_config: str = "omniDir"
 
-    # --- Mode flags ---
+    # Mode flags
 
     # Enable fully autonomous path-following mode.
     autonomy_mode: bool | None = None
     # Velocity cap during autonomous navigation (m/s).
     autonomy_speed: float | None = None
 
-    # --- Acceleration / slowdown ---
+    # Acceleration / slowdown
 
     # Maximum linear acceleration (m/s²).
     max_acceleration: float | None = None
@@ -87,6 +87,7 @@ class PathFollowerConfig(NativeModuleConfig):
 
 
 class PathFollower(NativeModule):
+    config: PathFollowerConfig
     """Pure pursuit path follower with PID yaw control.
 
     Takes a path from the local planner and the current vehicle state,
@@ -103,3 +104,9 @@ class PathFollower(NativeModule):
     path: In[Path]
     odometry: In[Odometry]
     cmd_vel: Out[Twist]
+
+    def start(self) -> None:
+        super().start()
+
+    def stop(self) -> None:
+        super().stop()

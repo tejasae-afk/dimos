@@ -160,6 +160,15 @@ class NativeModule(Module):
         self._tail_lock = threading.Lock()
         self._resolve_paths()
 
+    def __getstate__(self):  # type: ignore[no-untyped-def]
+        state = super().__getstate__()
+        state.pop("_tail_lock", None)
+        return state
+
+    def __setstate__(self, state) -> None:  # type: ignore[no-untyped-def]
+        super().__setstate__(state)
+        self._tail_lock = threading.Lock()
+
     @rpc
     def start(self) -> None:
         if self._process is not None and self._process.poll() is None:

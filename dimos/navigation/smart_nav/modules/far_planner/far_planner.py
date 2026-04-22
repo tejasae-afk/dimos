@@ -50,6 +50,7 @@ class FarPlannerConfig(NativeModuleConfig):
 
 
 class FarPlanner(NativeModule):
+    config: FarPlannerConfig
     """FAR planner: visibility-graph global route planner.
 
     Builds and maintains a visibility graph from registered point clouds,
@@ -69,3 +70,9 @@ class FarPlanner(NativeModule):
     odometry: In[Odometry]
     goal: In[PointStamped]
     way_point: Out[PointStamped]
+
+    def start(self) -> None:
+        super().start()
+
+    def stop(self) -> None:
+        super().stop()

@@ -43,7 +43,7 @@ except ImportError:
 
 pytestmark = pytest.mark.skipif(not _HAS_PGO_DEPS, reason="gtsam/open3d not installed")
 
-# ─── Helper functions ─────────────────────────────────────────────────────────
+# Helper functions
 
 
 def make_rotation(yaw_deg: float) -> np.ndarray:
@@ -80,7 +80,7 @@ def make_structured_cloud(center: np.ndarray, n_points: int = 500, seed: int = 4
     return np.column_stack([x, y, z])
 
 
-# ─── Keyframe Detection Tests ────────────────────────────────────────────────
+# Keyframe Detection Tests
 
 
 class TestKeyframeDetection:
@@ -136,7 +136,7 @@ class TestKeyframeDetection:
         assert len(pgo.key_poses) == 2
 
 
-# ─── Loop Closure Tests ──────────────────────────────────────────────────────
+# Loop Closure Tests
 
 
 class TestLoopClosure:
@@ -331,7 +331,7 @@ class TestLoopClosure:
             )
 
 
-# ─── Global Map Tests ────────────────────────────────────────────────────────
+# Global Map Tests
 
 
 class TestGlobalMap:
@@ -430,7 +430,7 @@ class TestGlobalMap:
         assert points_back.shape[1] >= 3
 
 
-# ─── ICP Tests ────────────────────────────────────────────────────────────────
+# ICP Tests
 
 
 class TestICP:
@@ -483,7 +483,7 @@ class TestICP:
         )
 
 
-# ─── Edge Case Tests ─────────────────────────────────────────────────────────
+# Edge Case Tests
 
 
 class TestEdgeCases:
@@ -521,7 +521,7 @@ class TestEdgeCases:
         assert len(pgo.history_pairs) == 0
 
 
-# ─── Python Wrapper Port Tests ───────────────────────────────────────────────
+# Python Wrapper Port Tests
 
 
 class TestPGOWrapper:
@@ -542,20 +542,19 @@ class TestPGOWrapper:
         """PGO config should have sensible defaults."""
         from dimos.navigation.smart_nav.modules.pgo.pgo import PGOConfig
 
-        # NativeModuleConfig is Pydantic; check model_fields for defaults
+        # PGOConfig extends ModuleConfig (pure-Python PGO, no native binary)
         fields = PGOConfig.model_fields
         assert fields["key_pose_delta_trans"].default == 0.5
         assert fields["key_pose_delta_deg"].default == 10.0
         assert fields["loop_search_radius"].default == 15.0
         assert fields["loop_score_thresh"].default == 0.3
         assert fields["global_map_voxel_size"].default == 0.15
-        assert "pgo" in fields["executable"].default
 
     def test_pgo_config_build_command(self):
-        """PGO config should specify nix build command."""
+        """PGO config should have ICP and loop closure parameters."""
         from dimos.navigation.smart_nav.modules.pgo.pgo import PGOConfig
 
         fields = PGOConfig.model_fields
-        assert fields["build_command"].default is not None
-        assert "nix build" in fields["build_command"].default
-        assert "pgo" in fields["build_command"].default
+        assert fields["max_icp_iterations"].default == 50
+        assert fields["max_icp_correspondence_dist"].default == 10.0
+        assert fields["loop_time_thresh"].default == 60.0

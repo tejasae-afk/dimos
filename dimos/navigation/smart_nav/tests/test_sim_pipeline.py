@@ -18,10 +18,12 @@ These tests exercise the actual framework machinery -- pickling, transport wirin
 cross-process communication -- not just direct method calls.
 """
 
+import os
 import pickle
 import time
 
 import numpy as np
+import pytest
 
 from dimos.core.stream import In, Out
 from dimos.core.transport import LCMTransport
@@ -51,7 +53,7 @@ class TestModulePickling:
         m = UnityBridgeModule(sim_rate=200.0)
         m2 = pickle.loads(pickle.dumps(m))
         assert hasattr(m2, "_cmd_lock")
-        assert m2._running is False
+        assert not m2._running.is_set()
 
     def test_tui_control_pickles(self):
         m = TUIControlModule(max_speed=2.0)
@@ -107,6 +109,10 @@ class TestTransportWiring:
         assert len(received) >= 1
         assert abs(received[0].x - 1.0) < 0.01
 
+    @pytest.mark.skipif(
+        not os.environ.get("LCM_DEFAULT_URL", ""),
+        reason="LCM multicast may fail with BlockingIOError in CI without network config",
+    )
     def test_sensor_scan_subscribes_and_publishes_via_transport(self):
         """SensorScanGeneration should work entirely through transports."""
         m = SensorScanGeneration()

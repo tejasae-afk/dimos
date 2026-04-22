@@ -44,6 +44,9 @@ class OdomAdapter(Module):
         self.corrected_odometry._transport.subscribe(self._on_corrected_odom)
         print("[OdomAdapter] Started")
 
+    def stop(self) -> None:
+        super().stop()
+
     def _on_raw_odom(self, msg: PoseStamped) -> None:
         odom = Odometry(
             ts=msg.ts,

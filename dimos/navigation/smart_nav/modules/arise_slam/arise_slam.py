@@ -104,6 +104,7 @@ class AriseSLAMConfig(NativeModuleConfig):
 
 
 class AriseSLAM(NativeModule):
+    config: AriseSLAMConfig
     """LiDAR SLAM module with feature-based scan-to-map matching.
 
     Processes raw LiDAR point clouds through curvature-based feature
@@ -125,3 +126,9 @@ class AriseSLAM(NativeModule):
     registered_scan: Out[PointCloud2]
     odometry: Out[Odometry]
     local_map: Out[PointCloud2]
+
+    def start(self) -> None:
+        super().start()
+
+    def stop(self) -> None:
+        super().stop()

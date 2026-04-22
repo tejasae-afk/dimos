@@ -397,10 +397,21 @@ class ModuleBase(Configurable, CompositeResource):
         return skills
 
 
+class _ModuleGenericAlias:
+    """Marker returned by Module[Config] to preserve config type info."""
+
+    def __init__(self, origin: type, config_type: type) -> None:
+        self._origin = origin
+        self._config_type = config_type
+
+    def __mro_entries__(self, bases: tuple[type, ...]) -> tuple[type, ...]:
+        return (self._origin,)
+
+
 class Module(ModuleBase):
-    def __class_getitem__(cls, item: Any) -> type:
-        """Allow Module[Config] syntax for type hinting without runtime effect."""
-        return cls
+    def __class_getitem__(cls, item: Any) -> _ModuleGenericAlias:
+        """Allow Module[Config] syntax — returns alias that injects config annotation."""
+        return _ModuleGenericAlias(cls, item)
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
         """Set class-level None attributes for In/Out type annotations.
@@ -410,6 +421,13 @@ class Module(ModuleBase):
         the proxy would fail with AttributeError even though the instance has the attrs.
         """
         super().__init_subclass__(**kwargs)
+
+        # Extract config type from Module[Config] syntax via __orig_bases__
+        for orig_base in getattr(cls, "__orig_bases__", ()):
+            if isinstance(orig_base, _ModuleGenericAlias):
+                if "config" not in cls.__annotations__:
+                    cls.__annotations__["config"] = orig_base._config_type
+                break
 
         try:
             hints = get_type_hints(cls, include_extras=True)

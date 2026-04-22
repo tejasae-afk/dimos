@@ -43,6 +43,7 @@ class TarePlannerConfig(NativeModuleConfig):
 
 
 class TarePlanner(NativeModule):
+    config: TarePlannerConfig
     """TARE planner: frontier-based autonomous exploration.
 
     Maintains a coverage map and detects frontiers (boundaries between
@@ -60,3 +61,9 @@ class TarePlanner(NativeModule):
     registered_scan: In[PointCloud2]
     odometry: In[Odometry]
     way_point: Out[PointStamped]
+
+    def start(self) -> None:
+        super().start()
+
+    def stop(self) -> None:
+        super().stop()
