@@ -248,6 +248,11 @@ class NativeModule(Module):
         if not Path(self.config.executable).is_absolute() and self.config.cwd is not None:
             self.config.executable = str(Path(self.config.cwd) / self.config.executable)
 
+    def _build_cache_name(self) -> str:
+        """Return a unique cache key for change detection."""
+        source_file = inspect.getfile(type(self))
+        return f"native_build_{Path(source_file).stem}"
+
     def _maybe_build(self) -> None:
         """Run ``build_command`` if the executable does not exist or sources changed."""
         exe = Path(self.config.executable)
