@@ -46,6 +46,7 @@ IGNORED_DIRS = {
     "__pycache__",
     "node_modules",
     ".git",
+    ".ignore.enhance",
     "dist",
     "build",
     ".egg-info",
