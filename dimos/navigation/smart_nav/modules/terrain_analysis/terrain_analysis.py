@@ -20,6 +20,7 @@ a terrain cost map with obstacle classification.
 
 from __future__ import annotations
 
+from dimos.core.core import rpc
 from dimos.core.native_module import NativeModule, NativeModuleConfig
 from dimos.core.stream import In, Out
 from dimos.msgs.nav_msgs.Odometry import Odometry
@@ -157,3 +158,11 @@ class TerrainAnalysis(NativeModule):
     registered_scan: In[PointCloud2]
     odometry: In[Odometry]
     terrain_map: Out[PointCloud2]
+
+    @rpc
+    def start(self) -> None:
+        super().start()
+
+    @rpc
+    def stop(self) -> None:
+        super().stop()

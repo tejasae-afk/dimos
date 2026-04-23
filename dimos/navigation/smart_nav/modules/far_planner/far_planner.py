@@ -25,6 +25,7 @@ from pathlib import Path
 
 from dimos_lcm.std_msgs import Bool  # type: ignore[import-untyped]
 
+from dimos.core.core import rpc
 from dimos.core.native_module import NativeModule, NativeModuleConfig
 from dimos.core.stream import In, Out
 from dimos.msgs.geometry_msgs.PointStamped import PointStamped
@@ -132,3 +133,11 @@ class FarPlanner(NativeModule):
     graph_edges: Out[LineSegments3D]
     contour_polygons: Out[ContourPolygons3D]
     nav_boundary: Out[LineSegments3D]
+
+    @rpc
+    def start(self) -> None:
+        super().start()
+
+    @rpc
+    def stop(self) -> None:
+        super().stop()
