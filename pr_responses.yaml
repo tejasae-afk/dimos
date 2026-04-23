@@ -50,6 +50,22 @@ responses:
       `dimos_message_len()`. Removed references to nonexistent `dimos_poll()`
       and `dimos_on_receive()`.
 
+  - comment_id: 3104205989
+    path: dimos/core/arduino_module.py
+    line: 434
+    body: >
+      Added logger.warning when a stream has no LCM transport and will not be
+      relayed by the bridge. This makes the mismatch between generated header
+      topic IDs and actual bridge wiring obvious at start() time.
+
+  - comment_id: 3104206018
+    path: examples/arduino_led_echo/sketch/dimos_arduino.h
+    line: 21
+    body: >
+      The generated file does not exist on this branch (it was shown in the
+      diff context but not actually committed). The dimos/hardware/arduino/.gitignore
+      covers the pattern. No action needed.
+
   - comment_id: 4272491345
     author: leshy
     path: null
