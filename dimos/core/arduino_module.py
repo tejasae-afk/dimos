@@ -381,6 +381,11 @@ class ArduinoModule(NativeModule):
 
         for stream_name, topic_id in topic_enum.items():
             if stream_name not in topics:
+                logger.warning(
+                    "Stream has no LCM transport and will not be relayed by the bridge",
+                    stream=stream_name,
+                    topic_id=topic_id,
+                )
                 continue
             lcm_channel = topics[stream_name]
             if stream_name in self.outputs:
